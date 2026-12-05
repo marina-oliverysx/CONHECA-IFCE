@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b43">
+  <meta name="description" content="Conheça o IFCE: notícias, eventos, cursos e comunidade.">
+  <title>Conheça IFCE</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" data-page="home" aria-label="Conheça IFCE, início">
+      <span class="brand-mark">IF</span><span>conheça<span class="brand-light">.ifce</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <button data-page="home" class="nav-link active">Início</button>
+      <button data-page="publications" class="nav-link">Notícias e eventos</button>
+      <button data-page="courses" class="nav-link">Cursos</button>
+      <button data-page="pages" class="nav-link">O campus</button>
+      <button data-page="gallery" class="nav-link">Galeria</button>
+      <button data-page="chat" class="nav-link">Comunidade</button>
+    </nav>
+    <div class="account-actions">
+      <span id="userBadge" class="user-badge" hidden></span>
+      <button id="authButton" class="button button-light">Acessar</button>
+      <button id="logoutButton" class="button button-outline" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="view-home" data-view="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">EDUCAÇÃO PÚBLICA, GRATUITA E DE QUALIDADE</p>
+          <h1>Seu próximo capítulo começa aqui.</h1>
+          <p>Explore cursos, acompanhe o que acontece no campus e encontre seu lugar na comunidade IFCE.</p>
+          <form id="searchForm" class="search-form">
+            <label class="sr-only" for="searchQuery">O que você procura?</label>
+            <input id="searchQuery" name="q" minlength="2" maxlength="100" placeholder="Busque por cursos, notícias, eventos..." required>
+            <button class="button button-primary" type="submit">Buscar <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="art-ring"></div><div class="art-card"><span>CONHECIMENTO</span><strong>abre<br>caminhos.</strong><i>IFCE</i></div></div>
+      </div>
+      <div class="content-wrap">
+        <div class="section-heading"><div><p class="eyebrow">FIQUE POR DENTRO</p><h2>Notícias e eventos</h2></div><button class="text-button" data-page="publications">Ver tudo <span>→</span></button></div>
+        <div id="homePublications" class="card-grid"></div>
+        <div class="section-heading"><div><p class="eyebrow">APRENDA E CRESÇA</p><h2>Cursos em destaque</h2></div><button class="text-button" data-page="courses">Explorar cursos <span>→</span></button></div>
+        <div id="homeCourses" class="card-grid"></div>
+        <div id="searchResultsBlock" class="search-results-block" hidden>
+          <div class="section-heading"><div><p class="eyebrow">RESULTADOS</p><h2 id="searchTitle">Busca</h2></div><button class="text-button" id="clearSearch">Limpar</button></div>
+          <div id="searchResults" class="card-grid"></div>
+          <div class="pagination"><button id="searchPrev" class="button button-outline">Anterior</button><span id="searchPageLabel"></span><button id="searchNext" class="button button-outline">Próxima</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view content-wrap" id="view-publications" data-view="publications">
+      <div class="page-heading"><p class="eyebrow">ACONTECE NO IFCE</p><h1>Notícias e eventos</h1><p>Informação e momentos que movimentam nossa comunidade.</p></div>
+      <div class="filter-row"><label for="publicationFilter">Exibir</label><select id="publicationFilter"><option value="">Tudo</option><option value="NEWS">Notícias</option><option value="EVENT">Eventos</option></select></div>
+      <div id="publicationsList" class="card-grid"></div>
+    </section>
+
+    <section class="view content-wrap" id="view-courses" data-view="courses">
+      <div class="page-heading"><p class="eyebrow">ESCOLHA SEU CAMINHO</p><h1>Conheça nossos cursos</h1><p>Formação que transforma ideias em novas possibilidades.</p></div>
+      <div id="coursesList" class="card-grid"></div>
+    </section>
+
+    <section class="view content-wrap" id="view-pages" data-view="pages">
+      <div class="page-heading"><p class="eyebrow">CONHEÇA O CAMPUS</p><h1>Um lugar para aprender e pertencer</h1><p>Descubra nossa estrutura, história e projetos.</p></div>
+      <div id="pagesList" class="card-grid"></div>
+    </section>
+
+    <section class="view content-wrap" id="view-gallery" data-view="gallery">
+      <div class="page-heading"><p class="eyebrow">NOSSA COMUNIDADE EM IMAGENS</p><h1>Galeria do campus</h1><p>Momentos, espaços e pessoas que fazem parte do IFCE.</p></div>
+      <div class="filter-row"><label for="galleryFilter">Categoria</label><select id="galleryFilter"><option value="">Todas</option><option>CAMPUS</option><option>EVENT</option><option>COURSE</option><option>STUDENT</option><option>OTHER</option></select></div>
+      <div id="galleryList" class="gallery-grid"></div>
+    </section>
+
+    <section class="view content-wrap" id="view-chat" data-view="chat">
+      <div class="page-heading"><p class="eyebrow">ESPAÇO DA COMUNIDADE</p><h1>Conversa de campus</h1><p>Troque ideias com visitantes, estudantes e equipe.</p></div>
+      <div id="chatGate" class="empty-state"><div class="empty-icon">✳</div><h2>Entre para participar</h2><p>O chat é um espaço para pessoas autenticadas.</p><button class="button button-primary" data-open-auth>Entrar por e-mail</button></div>
+      <div id="chatPanel" class="chat-panel" hidden>
+        <div class="chat-toolbar"><span><i class="live-dot"></i> Comunidade online</span><button id="refreshChat" class="text-button">Atualizar ↻</button></div>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form"><label class="sr-only" for="chatContent">Sua mensagem</label><textarea id="chatContent" maxlength="2000" rows="2" placeholder="Escreva uma mensagem..." required></textarea><button class="button button-primary">Enviar</button></form>
+      </div>
+    </section>
+
+    <section class="view content-wrap" id="view-admin" data-view="admin">
+      <div class="page-heading"><p class="eyebrow">PAINEL DE CONTROLE</p><h1>Gestão de conteúdo</h1><p>Crie e mantenha as informações públicas do portal.</p></div>
+      <div id="adminGate" class="empty-state"><div class="empty-icon">⌑</div><h2 id="adminGateTitle">Acesso administrativo</h2><p id="adminGateMessage">Entre com uma conta ADMIN para gerenciar o conteúdo.</p><button id="adminGateButton" class="button button-primary" data-open-auth>Entrar como ADMIN</button></div>
+      <div id="adminPanel" hidden>
+        <div class="admin-tabs" role="tablist"><button class="admin-tab active" data-admin-tab="publications">Notícias e eventos</button><button class="admin-tab" data-admin-tab="courses">Cursos</button><button class="admin-tab" data-admin-tab="pages">Páginas</button><button class="admin-tab" data-admin-tab="gallery">Imagens</button></div>
+        <section class="admin-pane active" data-admin-pane="publications">
+          <div class="admin-layout"><form id="publicationForm" class="form-card"><h2 id="publicationFormTitle">Criar rascunho</h2><input type="hidden" id="publicationId"><label>Título<input id="publicationTitle" maxlength="150" required></label><label>Resumo<textarea id="publicationSummary" maxlength="2000" rows="4" required></textarea></label><div class="form-row"><label>Categoria<input id="publicationCategory" maxlength="80" placeholder="Campus" required></label><label>Tipo<select id="publicationStatus"><option value="NEWS">Notícia</option><option value="EVENT">Evento</option></select></label></div><label>Imagem da galeria (opcional)<select id="publicationImage"><option value="">Sem imagem</option></select></label><div class="form-actions"><button class="button button-primary">Salvar rascunho</button><button type="button" id="resetPublication" class="button button-outline">Limpar</button></div></form><div class="form-card"><h2>Publicações</h2><p class="muted">Selecione um item para editar, publicar ou remover.</p><div id="adminPublicationList" class="admin-list"></div></div></div>
+        </section>
+        <section class="admin-pane" data-admin-pane="courses"><div class="admin-layout"><form id="courseForm" class="form-card"><h2 id="courseFormTitle">Cadastrar curso</h2><input type="hidden" id="courseId"><label>Nome<input id="courseName" maxlength="120" required></label><div class="form-row"><label>Tipo<input id="courseType" maxlength="80" placeholder="Técnico" required></label><label>Modalidade<input id="courseModality" maxlength="80" placeholder="Presencial" required></label></div><label>Duração (horas)<input id="courseDuration" type="number" min="1" step="1" required></label><div class="form-actions"><button class="button button-primary">Salvar curso</button><button type="button" id="resetCourse" class="button button-outline">Limpar</button></div></form><div class="form-card"><h2>Cursos cadastrados</h2><div id="adminCourseList" class="admin-list"></div></div></div></section>
+        <section class="admin-pane" data-admin-pane="pages"><div class="admin-layout"><form id="pageForm" class="form-card"><h2 id="pageFormTitle">Criar página</h2><input type="hidden" id="pageId"><label>Título<input id="pageTitle" maxlength="150" required></label><label>Slug<input id="pageSlug" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="sobre-o-campus" required></label><label>Conteúdo<textarea id="pageContent" maxlength="20000" rows="7" required></textarea></label><div class="form-actions"><button class="button button-primary">Salvar página</button><button type="button" id="resetPage" class="button button-outline">Limpar</button></div></form><div class="form-card"><h2>Páginas cadastradas</h2><div id="adminPageList" class="admin-list"></div></div></div></section>
+        <section class="admin-pane" data-admin-pane="gallery"><div class="admin-layout"><form id="galleryForm" class="form-card"><h2>Adicionar imagem</h2><label>Arquivo (JPEG, PNG ou WebP, até 5 MiB)<input id="galleryFile" type="file" accept="image/jpeg,image/png,image/webp" required></label><label>Legenda<input id="galleryCaption" maxlength="200" required></label><label>Categoria<select id="galleryCategory" required><option value="">Selecione</option><option>CAMPUS</option><option>EVENT</option><option>COURSE</option><option>STUDENT</option><option>OTHER</option></select></label><button class="button button-primary">Enviar imagem</button></form><div class="form-card"><h2>Imagens cadastradas</h2><p class="muted">A remoção não é permitida quando uma publicação usa a imagem.</p><div id="adminGalleryList" class="admin-list"></div></div></div></section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-brand"><span class="brand-mark">IF</span><span>conheça.ifce</span></div><p>Conhecimento público que transforma vidas.</p><details class="api-settings"><summary>Conexão da API</summary><form id="apiForm"><label for="apiBaseInput">Endereço da API</label><div><input id="apiBaseInput" type="url" placeholder="http://localhost:3000" required><button class="button button-light">Salvar</button></div></form><span id="apiStatus" class="api-status"></span></details><small>Portal Conheça IFCE · Sprint 11</small></footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="authDialog" class="dialog auth-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="Fechar">×</button>
+    <p class="eyebrow">ACESSO SEM SENHA</p><h2 id="authTitle">Entre na comunidade</h2><p id="authDescription" class="muted">Vamos enviar um código de acesso para seu e-mail.</p>
+    <form id="requestAccessForm" class="stack-form"><label id="registerNameField" hidden>Seu nome<input id="authName" maxlength="120" autocomplete="name"></label><label>E-mail<input id="authEmail" type="email" autocomplete="email" required></label><button class="button button-primary" id="requestAccessButton">Enviar código por e-mail</button></form>
+    <form id="confirmAccessForm" class="stack-form" hidden><label>Código recebido por e-mail<input id="authToken" autocomplete="one-time-code" required minlength="20" maxlength="200"></label><button class="button button-primary">Confirmar acesso</button></form>
+    <div class="auth-switch"><button id="authModeToggle" class="text-button">Ainda não tem conta? Cadastre-se</button><button id="requestAnotherCode" class="text-button" hidden>Enviar outro código</button></div>
+  </dialog>
+  <dialog id="detailDialog" class="dialog detail-dialog"><button class="dialog-close" data-close-dialog aria-label="Fechar">×</button><div id="detailContent"></div></dialog>
+</body>
+</html>
