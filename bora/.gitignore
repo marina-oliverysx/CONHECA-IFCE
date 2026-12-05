@@ -1,6 +1,7 @@
 node_modules
 # Keep environment variables out of version control
 .env
+.env.test
 
 /src/generated/prisma
 
@@ -11,3 +12,6 @@ node_modules
 .conheca-ifce-control.log
 .conheca-ifce-server.log
 .conheca-ifce-error.log
+uploads/
+*.dump.enc
+*.dump.enc.partial

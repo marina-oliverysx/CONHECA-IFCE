@@ -1,26 +1,36 @@
- D "BORA QUE BORA!!/.env"
- D "BORA QUE BORA!!/.gitignore"
- D "BORA QUE BORA!!/docker-compose.yml"
- D "BORA QUE BORA!!/moon.vbs"
- D "BORA QUE BORA!!/package-lock.json"
- D "BORA QUE BORA!!/package.json"
- D "BORA QUE BORA!!/prisma/migrations/seed.ts"
- D "BORA QUE BORA!!/prisma/schema.prisma"
- D "BORA QUE BORA!!/prisma7.config.ts"
- D "BORA QUE BORA!!/src/app.ts"
- D "BORA QUE BORA!!/src/generated/prisma/browser.ts"
- D "BORA QUE BORA!!/src/generated/prisma/client.ts"
- D "BORA QUE BORA!!/src/generated/prisma/commonInputTypes.ts"
- D "BORA QUE BORA!!/src/generated/prisma/enums.ts"
- D "BORA QUE BORA!!/src/generated/prisma/internal/class.ts"
- D "BORA QUE BORA!!/src/generated/prisma/internal/prismaNamespace.ts"
- D "BORA QUE BORA!!/src/generated/prisma/internal/prismaNamespaceBrowser.ts"
- D "BORA QUE BORA!!/src/generated/prisma/models.ts"
- D "BORA QUE BORA!!/src/generated/prisma/models/User.ts"
- D "BORA QUE BORA!!/src/lib/prisma.ts"
- D "BORA QUE BORA!!/src/server.ts"
- D "BORA QUE BORA!!/tsconfig.json"
- D README.md
- D moon.vbs
- D sige_temp.txt
-?? bora/
+ M bora/.env.example
+ M bora/.gitignore
+ M bora/docs/auth-flow.md
+ M bora/package-lock.json
+ M bora/package.json
+ M bora/prisma/migrations/20261105175311_create_table_user/migration.sql
+ M bora/prisma/migrations/20261112174845_add_user_role/migration.sql
+ M bora/prisma/migrations/20261125120000_add_email_login_tokens_and_sessions/migration.sql
+ M bora/prisma/migrations/migration_lock.toml
+ M bora/prisma/schema.prisma
+ M bora/prisma7.config.ts
+ M bora/sige_temp.txt
+ D bora/src/app.ts
+ D bora/src/lib/email.ts
+ D bora/src/lib/prisma.ts
+ D bora/src/middleware/auth.ts
+ D bora/src/server.ts
+ M bora/tsconfig.json
+?? bora/.env.production.example
+?? bora/.env.test.example
+?? bora/.github/
+?? bora/docs/backup-retention-and-incidents.md
+?? bora/docs/chat.md
+?? bora/docs/courses.md
+?? bora/docs/gallery.md
+?? bora/docs/institutional-pages.md
+?? bora/docs/production-setup.md
+?? bora/docs/publications.md
+?? bora/docs/search.md
+?? bora/docs/sessions.md
+?? bora/docs/testing.md
+?? bora/frontend/
+?? bora/prisma/migrations/20261201123516_add_content_models/
+?? bora/prisma/migrations/20261204120000_add_shared_access_rate_limit/
+?? bora/scripts/
+?? bora/tests/

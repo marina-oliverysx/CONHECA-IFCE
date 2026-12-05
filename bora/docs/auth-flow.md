@@ -1,74 +1,48 @@
-# Fluxo de autenticação por e-mail
+# Email authentication and role access
 
-O sistema não usa senha. Uma conta pública recebe o perfil `VISITOR`; o cadastro e a solicitação de acesso enviam a mesma resposta genérica para não indicar se um endereço já existe.
+The API has no password login. Public registration creates a `VISITOR`; the user requests a one-time token by email, confirms it, and receives an HTTP-only session cookie.
 
-## Configuração local
+## SendGrid setup
 
-Copie os nomes de variáveis de `.env.example` para `.env` e preencha uma chave de envio Resend e um remetente permitido/verificado. Nunca compartilhe ou versione `.env`. A API usa a API HTTP oficial do Resend; a chave deve ter permissão somente para enviar e-mails.
+This project uses the SendGrid Mail Send API. For development without a domain, verify one sender email with Single Sender Verification. This is for testing; domain authentication is recommended before production. Create a SendGrid API key limited to mail sending, then put it only in the local `.env` file:
 
-## Rotas
-
-### `POST /auth/register`
-
-JSON:
-
-```json
-{"name":"Ana Silva","email":"ana@example.com"}
+```env
+SENDGRID_API_KEY=your_private_sendgrid_key
+AUTH_EMAIL_FROM=the-exact-verified-sender@example.com
+AUTH_EMAIL_REPLY_TO=reply-address@example.com
 ```
 
-Cria uma conta `VISITOR` se ainda não existir e envia token de acesso de uso único. Responde `202` com mensagem genérica. Campos ausentes ou inválidos retornam `400`.
+Never commit or share `.env`. Restart the API after changing it.
 
-### `POST /auth/request-access`
+## Auth endpoints
 
-JSON:
+- `POST /auth/register` with `{"name":"Ana","email":"ana@example.com"}` creates a visitor if needed and requests a token. The response is generic (`202`) to avoid exposing account existence.
+- `POST /auth/request-access` with `{"email":"ana@example.com"}` requests a token for an existing account. Response is also generic (`202`).
+- `POST /auth/confirm` with `{"token":"TOKEN_FROM_EMAIL"}` accepts a valid, unused token for 10 minutes and sets a seven-day `session` cookie.
+- `GET /auth/me` returns the authenticated user's public fields and role.
+- `POST /auth/logout` revokes the current session and clears the cookie.
 
-```json
-{"email":"ana@example.com"}
-```
+## Role policy
 
-Envia token para uma conta existente. Responde `202` com a mesma mensagem genérica para endereço cadastrado ou não cadastrado.
+| Route | Permission |
+|---|---|
+| `/auth/register`, `/auth/request-access`, `/auth/confirm` | Public |
+| `/auth/me`, `/auth/logout`, `/task` | Any authenticated role |
+| `/visitor/area` | `VISITOR` only |
+| `/member/area` | `MEMBER` or `ADMIN` |
+| `/admin/area`, `PATCH /admin/users/:id/role` | `ADMIN` only |
 
-### `POST /auth/confirm`
+The visitor/member/admin area routes are demonstration placeholders. Replace them with actual project features as those features are built. Promotion accepts only `{"role":"MEMBER"}` and only changes a current `VISITOR` when called by an authenticated administrator.
 
-JSON com o token copiado do e-mail:
+The request endpoints share a PostgreSQL limit of five requests per IP per 15 minutes, including malformed JSON bodies. The IP is stored only as an HMAC key. `RATE_LIMIT_SECRET` must be at least 32 characters and identical across production instances. The counter is shared across instances; see `docs/production-setup.md` for configuration.
 
-```json
-{"token":"TOKEN_RECEBIDO_POR_EMAIL"}
-```
+## Manual checks
 
-Token dura 10 minutos e só pode ser usado uma vez. Sucesso retorna `200` e define cookie `session` HttpOnly. Tokens inválidos, vencidos ou usados retornam `401`.
+1. Start PostgreSQL and run `npm run dev`.
+2. Register a test visitor and confirm its role in Prisma Studio.
+3. Confirm the email arrives, submit its token to `/auth/confirm`, and keep the cookie in the API client.
+4. Check `/auth/me` and `/task`; log out and confirm `/auth/me` returns `401`.
+5. Try each area using visitor, member, and admin sessions. The allowed/denied responses should match the role table.
+6. Promote a visitor with an admin session; try the same request with a visitor session and confirm it is denied.
 
-### `GET /auth/me`
-
-Requer o cookie de sessão; retorna os dados públicos do usuário autenticado e seu perfil.
-
-### `POST /auth/logout`
-
-Requer sessão; revoga-a no banco e limpa o cookie.
-
-### `GET /task`
-
-Exemplo de rota protegida. Requer sessão válida.
-
-### `PATCH /admin/users/:id/role`
-
-Requer sessão `ADMIN`. JSON:
-
-```json
-{"role":"MEMBER"}
-```
-
-Promove somente um `VISITOR` a `MEMBER`; não permite alterar o próprio perfil para `ADMIN`.
-
-## Uso manual
-
-1. Inicie a API com `npm run dev`.
-2. Envie `POST /auth/register` ou `POST /auth/request-access` com JSON.
-3. Copie o token recebido por e-mail e envie em `POST /auth/confirm`.
-4. Guarde o cookie retornado pelo cliente HTTP e use-o em `/auth/me`, `/task` e `/auth/logout`.
-
-Em navegador, o frontend deve chamar a API com credenciais/cookies habilitados e enviar o token do e-mail no corpo de `/auth/confirm`. A API não inclui token ou hash nas respostas. O token persistido e a sessão ficam armazenados como SHA-256 no banco.
-
-## Antes de publicar
-
-Configurar HTTPS e `NODE_ENV=production` (ativa `Secure` no cookie), limitar tentativas por IP e endereço com armazenamento compartilhado, proteger contra CSRF conforme a origem do frontend, limpar tokens/sessões expirados periodicamente e configurar domínio remetente no provedor. A limitação de tentativas ainda não está implementada nesta versão.
+The API returns neither raw tokens nor their hashes. Token and session values are hashed in PostgreSQL. In production, use HTTPS, enable `NODE_ENV=production` so cookies receive `Secure`, and review CSRF protections for the frontend's deployment origin.
