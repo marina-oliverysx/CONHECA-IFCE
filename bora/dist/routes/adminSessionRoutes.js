@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const sessionController_js_1 = require("../controllers/sessionController.js");
+const auth_js_1 = require("../middleware/auth.js");
+const adminSessionRoutes = (0, express_1.Router)();
+adminSessionRoutes.use(auth_js_1.requireAuth, (0, auth_js_1.requireRole)("ADMIN"));
+adminSessionRoutes.get("/users/:userId/sessions", sessionController_js_1.listUserSessions);
+adminSessionRoutes.delete("/sessions/:sessionId", sessionController_js_1.revokeUserSession);
+exports.default = adminSessionRoutes;

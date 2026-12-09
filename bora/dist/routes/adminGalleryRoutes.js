@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const galleryController_js_1 = require("../controllers/galleryController.js");
+const auth_js_1 = require("../middleware/auth.js");
+const galleryUpload_js_1 = require("../middleware/galleryUpload.js");
+const adminGalleryRoutes = (0, express_1.Router)();
+adminGalleryRoutes.use(auth_js_1.requireAuth, (0, auth_js_1.requireRole)("ADMIN"));
+adminGalleryRoutes.post("/", galleryUpload_js_1.receiveGalleryImage, galleryController_js_1.createGalleryImage);
+adminGalleryRoutes.patch("/:id", galleryUpload_js_1.receiveGalleryImage, galleryController_js_1.updateGalleryImage);
+adminGalleryRoutes.delete("/:id", galleryController_js_1.deleteGalleryImage);
+exports.default = adminGalleryRoutes;

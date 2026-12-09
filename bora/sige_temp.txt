@@ -1,36 +1,44 @@
  M bora/.env.example
+ M bora/.env.production.example
+ D bora/.env.test.example
+ D bora/.github/workflows/ci.yml
  M bora/.gitignore
  M bora/docs/auth-flow.md
+ D bora/docs/backup-retention-and-incidents.md
+ M bora/docs/chat.md
+ M bora/docs/courses.md
+ M bora/docs/gallery.md
+ M bora/docs/institutional-pages.md
+ M bora/docs/production-setup.md
+ M bora/docs/publications.md
+ M bora/docs/search.md
+ M bora/docs/sessions.md
+ D bora/docs/testing.md
+ M bora/frontend/README.md
+ M bora/frontend/app.js
+ M bora/frontend/index.html
+ M bora/frontend/serve.mjs
+ M bora/frontend/styles.css
+ M bora/moon.vbs
  M bora/package-lock.json
  M bora/package.json
  M bora/prisma/migrations/20261105175311_create_table_user/migration.sql
  M bora/prisma/migrations/20261112174845_add_user_role/migration.sql
  M bora/prisma/migrations/20261125120000_add_email_login_tokens_and_sessions/migration.sql
+ M bora/prisma/migrations/20261201123516_add_content_models/migration.sql
+ D bora/prisma/migrations/20261204120000_add_shared_access_rate_limit/migration.sql
  M bora/prisma/migrations/migration_lock.toml
  M bora/prisma/schema.prisma
  M bora/prisma7.config.ts
+ D bora/scripts/backup-postgres.mjs
+ D bora/scripts/prune-retained-data.ts
+ D bora/scripts/register-daily-maintenance-task.ps1
+ D bora/scripts/restore-postgres-backup.mjs
+ D bora/scripts/run-tests.mjs
+ D bora/scripts/test-backup-restore.ps1
  M bora/sige_temp.txt
- D bora/src/app.ts
- D bora/src/lib/email.ts
- D bora/src/lib/prisma.ts
- D bora/src/middleware/auth.ts
- D bora/src/server.ts
+ D bora/tests/integration.test.mjs
  M bora/tsconfig.json
-?? bora/.env.production.example
-?? bora/.env.test.example
-?? bora/.github/
-?? bora/docs/backup-retention-and-incidents.md
-?? bora/docs/chat.md
-?? bora/docs/courses.md
-?? bora/docs/gallery.md
-?? bora/docs/institutional-pages.md
-?? bora/docs/production-setup.md
-?? bora/docs/publications.md
-?? bora/docs/search.md
-?? bora/docs/sessions.md
-?? bora/docs/testing.md
-?? bora/frontend/
-?? bora/prisma/migrations/20261201123516_add_content_models/
-?? bora/prisma/migrations/20261204120000_add_shared_access_rate_limit/
-?? bora/scripts/
-?? bora/tests/
+?? bora/dist/
+?? bora/render.yaml
+?? bora/src/

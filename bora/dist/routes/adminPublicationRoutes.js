@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const publicationController_js_1 = require("../controllers/publicationController.js");
+const auth_js_1 = require("../middleware/auth.js");
+const adminPublicationRoutes = (0, express_1.Router)();
+adminPublicationRoutes.use(auth_js_1.requireAuth, (0, auth_js_1.requireRole)("ADMIN"));
+adminPublicationRoutes.get("/", publicationController_js_1.listAdminPublications);
+adminPublicationRoutes.post("/", publicationController_js_1.createPublicationDraft);
+adminPublicationRoutes.patch("/:id/publish", publicationController_js_1.setPublicationVisibility);
+adminPublicationRoutes.patch("/:id", publicationController_js_1.updatePublication);
+adminPublicationRoutes.delete("/:id", publicationController_js_1.deletePublication);
+exports.default = adminPublicationRoutes;

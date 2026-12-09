@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const institutionalPageController_js_1 = require("../controllers/institutionalPageController.js");
+const auth_js_1 = require("../middleware/auth.js");
+const adminInstitutionalPageRoutes = (0, express_1.Router)();
+adminInstitutionalPageRoutes.use(auth_js_1.requireAuth, (0, auth_js_1.requireRole)("ADMIN"));
+adminInstitutionalPageRoutes.post("/", institutionalPageController_js_1.createInstitutionalPage);
+adminInstitutionalPageRoutes.patch("/:id", institutionalPageController_js_1.updateInstitutionalPage);
+adminInstitutionalPageRoutes.delete("/:id", institutionalPageController_js_1.deleteInstitutionalPage);
+exports.default = adminInstitutionalPageRoutes;

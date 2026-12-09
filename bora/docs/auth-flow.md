@@ -34,7 +34,7 @@ Never commit or share `.env`. Restart the API after changing it.
 
 The visitor/member/admin area routes are demonstration placeholders. Replace them with actual project features as those features are built. Promotion accepts only `{"role":"MEMBER"}` and only changes a current `VISITOR` when called by an authenticated administrator.
 
-The request endpoints share a PostgreSQL limit of five requests per IP per 15 minutes, including malformed JSON bodies. The IP is stored only as an HMAC key. `RATE_LIMIT_SECRET` must be at least 32 characters and identical across production instances. The counter is shared across instances; see `docs/production-setup.md` for configuration.
+The request endpoints currently have a basic in-memory limit of five requests per IP per 15 minutes. It resets on restart and is not shared across server instances; production needs a shared rate limiter.
 
 ## Manual checks
 
