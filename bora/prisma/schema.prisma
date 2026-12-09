@@ -76,14 +76,6 @@ model UserSession {
   @@index([userId, expiresAt])
 }
 
-model AccessRequestLimit {
-  key       String   @id
-  count     Int      @default(0)
-  expiresAt DateTime
-
-  @@index([expiresAt])
-}
-
 model Curso {
   id        Int      @id @default(autoincrement())
   name      String

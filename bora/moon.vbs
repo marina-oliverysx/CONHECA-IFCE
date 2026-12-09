@@ -20,7 +20,9 @@ diretorio_atual = sistema_arquivos.GetParentFolderName(WScript.ScriptFullName)
 shell_windows.CurrentDirectory = diretorio_atual
 arquivo_temporario_saida = diretorio_atual & "\sige_temp.txt"
 
-
+' ------------------------------------------------------------------------------
+' VERIFICAÇÃO DE IDENTIDADE DO DESENVOLVEDOR (ONBOARDING)
+' ------------------------------------------------------------------------------
 nome_usuario_git = ExecutarComandoRetornarSaida("git config --global user.name", arquivo_temporario_saida)
 If nome_usuario_git = "" Then
     ' NOTE: A captura de identidade garante que todo código enviado tenha rastreabilidade.
@@ -37,7 +39,9 @@ If email_usuario_git = "" Then
     shell_windows.Run "cmd /c git config --global user.email """ & novo_email & """", 0, True
 End If
 
-
+' ------------------------------------------------------------------------------
+' VALIDAÇÕES DE INTEGRIDADE E SEGURANÇA (PRE-COMMIT)
+' ------------------------------------------------------------------------------
 branch_atual = ExecutarComandoRetornarSaida("git rev-parse --abbrev-ref HEAD", arquivo_temporario_saida)
 
 ' XXX: Trava Crítica de Arquitetura. Bloqueia commits acidentais nas branches de produção.
@@ -58,7 +62,9 @@ If status_repositorio = "" Then
     WScript.Quit
 End If
 
-
+' ------------------------------------------------------------------------------
+' PADRONIZAÇÃO DE MENSAGENS (CONVENTIONAL COMMITS)
+' ------------------------------------------------------------------------------
 texto_menu_commits = "Escolha o tipo de alteracao:" & vbCrLf & vbCrLf & _
                      "1 - feat (Nova funcionalidade)" & vbCrLf & _
                      "2 - fix (Correcao de erro)" & vbCrLf & _
@@ -97,7 +103,9 @@ Else
     mensagem_commit_final = tipo_commit_padronizado & "(" & escopo_alteracao & "): " & descricao_alteracao
 End If
 
-
+' ------------------------------------------------------------------------------
+' ENVIO PARA NUVEM (PUSH)
+' ------------------------------------------------------------------------------
 shell_windows.Run "cmd /c git add -A", 0, True
 resultado_commit = shell_windows.Run("cmd /c git commit -m """ & mensagem_commit_final & """", 0, True)
 
@@ -117,7 +125,9 @@ If resultado_envio <> 0 Then
     WScript.Quit
 End If
 
-
+' ------------------------------------------------------------------------------
+' ABERTURA AUTOMÁTICA DE REVISÃO (PULL REQUEST)
+' ------------------------------------------------------------------------------
 url_remota_bruta = ExecutarComandoRetornarSaida("git config --get remote.origin.url", arquivo_temporario_saida)
 
 ' CHORE: Limpa os rastros do script na máquina do usuário antes de abrir o browser.
@@ -136,7 +146,7 @@ shell_windows.Run url_pull_request
 MsgBox "Alteracoes enviadas com sucesso!" & vbCrLf & "O navegador foi aberto para a criacao do Pull Request.", 64, "Sucesso"
 
 ' ==============================================================================
-' FUNÇÕES
+' FUNÇÕES AUXILIARES
 ' ==============================================================================
 ' Função    : ExecutarComandoRetornarSaida
 ' Descrição : Captura STDOUT de programas externos rodando invisivelmente.

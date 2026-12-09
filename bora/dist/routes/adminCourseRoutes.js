@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const courseController_js_1 = require("../controllers/courseController.js");
+const auth_js_1 = require("../middleware/auth.js");
+const adminCourseRoutes = (0, express_1.Router)();
+adminCourseRoutes.use(auth_js_1.requireAuth, (0, auth_js_1.requireRole)("ADMIN"));
+adminCourseRoutes.post("/", courseController_js_1.createCourse);
+adminCourseRoutes.patch("/:id", courseController_js_1.updateCourse);
+adminCourseRoutes.delete("/:id", courseController_js_1.deleteCourse);
+exports.default = adminCourseRoutes;

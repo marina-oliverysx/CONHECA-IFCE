@@ -1,4 +1,4 @@
-# Configuracao de producao
+﻿# Configuracao de producao
 
 ## Desenvolvimento local
 
@@ -39,17 +39,3 @@ Antes da primeira implantacao, crie um backup/checkpoint do banco e confira as m
 ## Verificacao de imagens em producao
 
 Depois de preencher credenciais de S3 e publicar, use uma imagem temporaria e uma conta ADMIN de teste para: fazer upload, confirmar URL publica e leitura, conferir que HEAD/validacao do arquivo passa e excluir pela API. Confirme no bucket que o objeto foi removido e apague tambem o registro temporario. Nao teste usando imagem real ligada a publicacao. Credenciais/bucket ainda precisam ser fornecidos e verificados no ambiente real; teste local com `STORAGE_PROVIDER=local` nao substitui esse teste.
-
-## Shared access rate limit
-
-Registration and email access requests use a PostgreSQL counter shared by every API instance: five requests per IP in a 15-minute window. IPs are stored only as HMAC keys. Set the same `RATE_LIMIT_SECRET` (at least 32 random characters) on every production instance. If the database is unavailable, these endpoints fail closed with `503`. Expired counters are pruned periodically. Trust only the known hosting proxy when determining `request.ip`.
-
-## Backup restore rehearsal
-
-The restore rehearsal is deliberately limited to the local Docker database and a database whose name ends in `-test` or `_test`. It refuses to overwrite an existing restore target. With Docker Desktop and `.env.test` configured, run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/test-backup-restore.ps1
-```
-
-The script creates a custom-format `pg_dump` inside the PostgreSQL container, restores it into a new disposable `*-restore-test` database, compares migration history and the public table catalog, then removes only the temporary restore database and dump file. This checks the local backup/restore procedure; it does not prove that a hosted production backup is restorable. Before launch, repeat the rehearsal against a backup from the chosen host in a separate staging database.

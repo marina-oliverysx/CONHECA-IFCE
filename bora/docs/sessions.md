@@ -30,4 +30,6 @@ Sem sessao retorna `401`; usuario autenticado sem perfil `ADMIN` retorna `403`. 
 
 ## Limite de solicitacoes de acesso
 
-`POST /auth/register` e `POST /auth/request-access` compartilham limite de 5 solicitacoes por IP a cada 15 minutos. Ao exceder, retornam `429`. O contador fica no PostgreSQL e e compartilhado entre instancias; os IPs sao armazenados somente como HMAC. Em producao, `RATE_LIMIT_SECRET` precisa ter pelo menos 32 caracteres e o mesmo valor em cada instancia. Configure `trust proxy` apenas atras do proxy conhecido.
+`POST /auth/register` e `POST /auth/request-access` compartilham limite de 5 solicitacoes por IP a cada 15 minutos. Ao exceder, retornam `429`. Entradas expiradas sao removidas e o mapa tem limite de 10.000 IPs para evitar crescimento sem fim.
+
+O limitador fica na memoria do processo: reiniciar o servidor limpa os contadores e multiplas instancias nao compartilham o estado. Para producao com varias instancias, trocar por armazenamento compartilhado (por exemplo Redis) ou limitar tambem no proxy.

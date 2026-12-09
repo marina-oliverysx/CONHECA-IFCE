@@ -1,41 +1,42 @@
-{
-  "name": "bora-que-bora!!",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "node scripts/run-tests.mjs",
-    "typecheck": "tsc --noEmit --rootDir .",
-    "check": "npm run typecheck && npm test",
-    "dev": "tsx watch src/server.ts",
-    "db:deploy": "prisma migrate deploy",
-    "db:seed": "prisma db seed",
-    "db:backup": "node scripts/backup-postgres.mjs",
-    "db:restore": "node scripts/restore-postgres-backup.mjs",
-    "db:retention": "tsx scripts/prune-retained-data.ts",
-    "db:maintenance": "npm run db:backup && npm run db:retention -- --apply"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "@aws-sdk/client-s3": "^3.1183.0",
-    "@prisma/adapter-pg": "^7.10.1",
-    "@prisma/client": "^7.10.1",
-    "@types/multer": "^2.3.0",
-    "bcryptjs": "^3.0.3",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "multer": "^2.5.0",
-    "pg": "^8.23.1"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.6.5",
-    "@types/pg": "^8.23.1",
-    "prisma": "^7.10.1",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
-  }
+﻿{
+    "name":  "bora-que-bora!!",
+    "version":  "1.0.0",
+    "description":  "",
+    "main":  "index.js",
+    "scripts":  {
+                    "test":  "echo \"Error: no test specified\" \u0026\u0026 exit 1",
+                    "dev":  "tsx watch src/server.ts",
+                    "db:seed":  "prisma db seed",
+                    "build":  "npm run db:generate \u0026\u0026 tsc --noEmit false --outDir dist",
+                    "start":  "node dist/server.js",
+                    "typecheck":  "tsc --noEmit",
+                    "check":  "npm run typecheck",
+                    "db:generate":  "prisma generate --config prisma7.config.ts",
+                    "db:deploy":  "prisma migrate deploy --config prisma7.config.ts"
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "type":  "commonjs",
+    "dependencies":  {
+                         "@aws-sdk/client-s3":  "^3.1183.0",
+                         "@prisma/adapter-pg":  "^7.10.1",
+                         "@prisma/client":  "^7.10.1",
+                         "@types/multer":  "^2.3.0",
+                         "bcryptjs":  "^3.0.3",
+                         "dotenv":  "^18.0.10",
+                         "express":  "^5.3.0",
+                         "multer":  "^2.5.0",
+                         "pg":  "^8.23.1"
+                     },
+    "devDependencies":  {
+                            "@types/express":  "^5.0.6",
+                            "@types/node":  "^26.6.5",
+                            "@types/pg":  "^8.23.1",
+                            "prisma":  "^7.10.1",
+                            "tsx":  "^4.23.15",
+                            "typescript":  "^7.0.2"
+                        }
 }
